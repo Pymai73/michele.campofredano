@@ -22,3 +22,9 @@ Sito web statico monopagina (SPA) dedicato al portfolio e alla biografia persona
 
 Il progetto è completamente self-contained e non richiede dipendenze server.
 *(Opzionale)* Per sostituire l'avatar nella sidebar, modifica l'attributo `src` del tag `<img>` all'interno di `<aside>` con il percorso di un file `.webp` o `.jpg` locale.
+
+---
+
+## 🌐 Portfolio Personale e Mission
+
+Visita il sito online: **[michelecampofredano.it](https://pymai73.github.io/michele.campofredano/)**
