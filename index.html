@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michele Campofredano — Portfolio Personale</title>
+    
+    <!-- Google Fonts: Inter (Sans-serif geometrico per titoli e navigazione) e Lora (Serif editoriale per il testo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        ink: '#1a1a1a',
+                        muted: '#595959',
+                        subtle: '#8c8c8c',
+                        paper: '#ffffff',
+                        offwhite: '#f8f8f8',
+                        borderline: '#e5e5e5',
+                        darkpaper: '#111111',
+                        darkoffwhite: '#1a1a1a',
+                        darkink: '#f2f2f2',
+                        darkmuted: '#a3a3a3',
+                        darkborder: '#2e2e2e'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Script immediato per evitare flash bianco al caricamento se l'utente ha scelto la Dark Mode -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-paper text-ink dark:bg-darkpaper dark:text-darkink antialiased selection:bg-ink selection:text-white dark:selection:bg-darkink dark:selection:text-darkpaper transition-colors duration-200">
+
+    <!-- Banner superiore discreto e richiudibile per guida rapida alla personalizzazione -->
+    <div id="setup-banner" class="bg-offwhite dark:bg-darkoffwhite border-b border-borderline dark:border-darkborder text-xs text-muted dark:text-darkmuted px-4 py-2.5 flex items-center justify-between gap-4">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center gap-2">
+            <span class="font-sans font-semibold text-ink dark:text-darkink uppercase tracking-wider text-[10px] bg-white dark:bg-darkpaper border border-borderline dark:border-darkborder px-2 py-0.5 rounded">Guida Rapida</span>
+            <span>Cerca i commenti <code class="bg-white dark:bg-darkpaper px-1.5 py-0.5 rounded border border-borderline dark:border-darkborder text-ink dark:text-darkink font-mono">&lt;!-- LINK ... --&gt;</code> nel codice per inserire facilmente i tuoi URL social, i singoli Shorts e il tuo <code class="bg-white dark:bg-darkpaper px-1.5 py-0.5 rounded border border-borderline dark:border-darkborder text-ink dark:text-darkink font-mono">CHANNEL_ID</code> YouTube.</span>
+        </div>
+        <button onclick="document.getElementById('setup-banner').remove()" class="text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink font-sans font-semibold text-xs px-2 py-1 rounded hover:bg-white dark:hover:bg-darkpaper transition" aria-label="Chiudi avviso">
+            ✕
+        </button>
+    </div>
+
+    <!-- Layout Principale: Sidebar fissa a sinistra + Contenuto Editoriale a destra -->
+    <div class="max-w-[1140px] mx-auto px-6 sm:px-10 md:px-14 py-10 md:py-20 flex flex-col md:flex-row gap-12 md:gap-20 lg:gap-28">
+
+        <!-- =====================================================================
+             COLONNA SINISTRA: SIDEBAR FISSA (Stile Matej Latin)
+             ===================================================================== -->
+        <aside class="w-full md:w-[250px] lg:w-[270px] shrink-0">
+            <div class="md:sticky md:top-16 flex flex-col justify-between md:min-h-[calc(100vh-8rem)]">
+                
+                <!-- Parte Superiore: Avatar + Nome + Tagline + Navigazione -->
+                <div>
+                    <!-- ===============================================================
+                         FOTO AVATAR (SIDEBAR)
+                         Sostituisci il valore di src="..." con il percorso della tua foto
+                         (consigliato formato .jpg o .webp per compatibilità universale)
+                         =============================================================== -->
+                    <div class="mb-5">
+                        <img 
+                            src="20260323_095042.heic" 
+                            onerror="this.src='https://placehold.co/160x160/1a1a1a/ffffff?text=MC'"
+                            alt="Michele Campofredano" 
+                            class="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full object-cover object-top border border-borderline dark:border-darkborder"
+                        >
+                    </div>
+
+                    <!-- Nome in minuscolo bold (come nello screenshot) -->
+                    <a href="#about" class="block font-sans font-extrabold text-2xl tracking-tight text-ink dark:text-darkink leading-none mb-3 hover:opacity-80 transition">
+                        Michele Campofredano
+                    </a>
+
+                    <!-- Breve bio di 3-4 righe -->
+                    <p class="font-sans text-[13.5px] leading-[1.55] text-muted dark:text-darkmuted mb-8 max-w-[240px]">
+                        Specialista in scripting e analisi avanzata dei dati, praticante di calisthenics, membro della squadra di primo soccorso e sicurezza.
+                    </p>
+
+                    <!-- Menu di Navigazione in minuscolo bold -->
+                    <nav aria-label="Navigazione principale" class="flex flex-wrap md:flex-col gap-x-5 gap-y-2.5 mb-6">
+                        <a href="#about" data-nav="about" class="nav-link font-sans font-extrabold text-[17px] lowercase tracking-tight text-ink dark:text-darkink transition-opacity">
+                            about
+                        </a>
+                        <a href="#esperienza" data-nav="esperienza" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            esperienza & formazione
+                        </a>
+                        <a href="#progetti" data-nav="progetti" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            progetti & tesi
+                        </a>
+                        <a href="#calisthenics" data-nav="calisthenics" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            calisthenics
+                        </a>
+                        <a href="#ballo" data-nav="ballo" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            salsa & bachata
+                        </a>
+                        <a href="#impegni-sociali" data-nav="impegni-sociali" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            impegni sociali
+                        </a>
+                        <a href="#latest-content" data-nav="latest-content" class="nav-link font-sans font-bold text-[17px] lowercase tracking-tight text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+                            latest content
+                        </a>
+                    </nav>
+
+                    <!-- ===============================================================
+                         LINK SOCIAL (ICONE CIRCOLARI SIDEBAR SINISTRA)
+                         Sostituisci gli attributi href="..." con gli URL dei tuoi profili
+                         =============================================================== -->
+                    <div class="flex items-center gap-2.5 mb-8 md:mb-0" aria-label="Canali social">
+                        <!-- LINK LINKEDIN (Sidebar Icona) -->
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                        </a>
+                        <!-- LINK GITHUB (Sidebar Icona) -->
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <!-- LINK YOUTUBE (Sidebar Icona) -->
+                        <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <!-- LINK FACEBOOK (Sidebar Icona) -->
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <!-- LINK INSTAGRAM (Sidebar Icona) -->
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ===============================================================
+                     LINK SOCIAL TESTUALI SOTTOLINEATI (IN FONDO ALLA SIDEBAR)
+                     Sostituisci anche qui gli attributi href="..." con i tuoi URL
+                     =============================================================== -->
+                <div class="pt-6 md:pt-12 border-t border-borderline dark:border-darkborder md:border-none">
+                    <div class="font-sans text-[12.5px] leading-relaxed text-ink dark:text-darkink flex flex-wrap items-center gap-x-1.5 gap-y-1 mb-2">
+                        <!-- LINK LINKEDIN (Testo) -->
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/60 dark:decoration-darkink/60 hover:decoration-ink dark:hover:decoration-darkink font-medium">LinkedIn</a>
+                        <span class="text-subtle">–</span>
+                        <!-- LINK GITHUB (Testo) -->
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/60 dark:decoration-darkink/60 hover:decoration-ink dark:hover:decoration-darkink font-medium">GitHub</a>
+                        <span class="text-subtle">–</span>
+                        <!-- LINK YOUTUBE (Testo) -->
+                        <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/60 dark:decoration-darkink/60 hover:decoration-ink dark:hover:decoration-darkink font-medium">YouTube</a>
+                        <span class="text-subtle">–</span>
+                        <!-- LINK FACEBOOK (Testo) -->
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/60 dark:decoration-darkink/60 hover:decoration-ink dark:hover:decoration-darkink font-medium">FB</a>
+                        <span class="text-subtle">–</span>
+                        <!-- LINK INSTAGRAM (Testo) -->
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/60 dark:decoration-darkink/60 hover:decoration-ink dark:hover:decoration-darkink font-medium">Instagram</a>
+                    </div>
+                    <p class="font-sans text-[12px] text-muted dark:text-darkmuted">
+                        © Michele Campofredano 2026
+                    </p>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- =====================================================================
+             COLONNA DESTRA: CONTENUTO PRINCIPALE (Max-width ~660px)
+             ===================================================================== -->
+        <main class="w-full max-w-[660px] space-y-24 md:space-y-28 pb-20">
+
+            <!-- ===============================================================
+                 BARRA SUPERIORE: SWITCH LIGHT/DARK MODE + ICONE SOCIAL CIRCOLARI
+                 =============================================================== -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-borderline dark:border-darkborder -mb-12 md:-mb-16">
+                
+                <!-- Switch Minimalista Modalità Chiara / Modalità Scura -->
+                <button 
+                    id="theme-toggle" 
+                    type="button"
+                    aria-label="Cambia tema chiaro o scuro"
+                    class="inline-flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-widest text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink border border-borderline dark:border-darkborder rounded-full px-3 py-1.5 bg-offwhite/60 dark:bg-darkoffwhite transition-colors"
+                >
+                    <!-- Icona Sole (visibile in Dark Mode) -->
+                    <svg id="icon-sun" class="w-3.5 h-3.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Icona Luna (visibile in Light Mode) -->
+                    <svg id="icon-moon" class="w-3.5 h-3.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="theme-label">Dark Mode</span>
+                </button>
+
+                <!-- LINK SOCIAL (ICONE CIRCOLARI BARRA SUPERIORE) -->
+                <div class="flex items-center gap-2.5" aria-label="Canali social barra superiore">
+                    <!-- LINK LINKEDIN (Top Bar) -->
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                    </a>
+                    <!-- LINK GITHUB (Top Bar) -->
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <!-- LINK YOUTUBE (Top Bar) -->
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <!-- LINK FACEBOOK (Top Bar) -->
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                    </a>
+                    <!-- LINK INSTAGRAM (Top Bar) -->
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-8 h-8 rounded-full border-[1.5px] border-ink dark:border-darkink flex items-center justify-center text-ink dark:text-darkink hover:bg-ink hover:text-white dark:hover:bg-darkink dark:hover:text-darkpaper transition-colors">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 1. SEZIONE ABOUT -->
+            <section id="about" class="scroll-mt-16">
+                <h1 class="font-sans font-black text-4xl sm:text-5xl tracking-tight text-ink dark:text-darkink mb-8">
+                    Dietro le quinte
+                </h1>
+
+                <div class="font-serif text-[17px] sm:text-[18px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-5 mb-10">
+                    <p>
+                        Sono un professionista specializzato in <strong>scripting, automazione e piattaforme di analisi avanzata dei dati</strong>. Il mio lavoro consiste nel trasformare flussi informativi complessi in processi strutturati, affidabili e misurabili, combinando rigore analitico e sviluppo tecnico.
+                    </p>
+                    <p>
+                        Accanto all'attività tecnica e analitica, sono attivamente coinvolto nel <strong>primo soccorso e nella squadra della sicurezza</strong>: un impegno che richiede sangue freddo, preparazione costante e senso di responsabilità verso le persone. <span class="font-sans text-xs bg-offwhite dark:bg-darkoffwhite border border-borderline dark:border-darkborder text-muted dark:text-darkmuted px-2 py-0.5 rounded">[Aggiungi qui eventuali dettagli personali o città]</span>
+                    </p>
+                </div>
+
+                <!-- ===============================================================
+                     FOTO EDITORIALE PRINCIPALE (SEZIONE ABOUT)
+                     Sostituisci src="..." con il percorso della tua foto principale
+                     =============================================================== -->
+                <figure class="w-full mb-12">
+                    <div class="overflow-hidden rounded-sm bg-offwhite dark:bg-darkoffwhite border border-borderline dark:border-darkborder">
+                        <img 
+                            src="20260323_095042.heic" 
+                            onerror="this.src='https://placehold.co/900x540/e5e5e5/1a1a1a?text=Michele+Campofredano'"
+                            alt="Michele Campofredano" 
+                            class="w-full h-auto object-cover"
+                        >
+                    </div>
+                    <figcaption class="font-sans text-xs text-muted dark:text-darkmuted mt-3">
+                        Michele Campofredano
+                    </figcaption>
+                </figure>
+
+                <!-- Sottosezione: Dietro le quinte (Leadership, Team Working & Community) -->
+                <div class="pt-8 border-t border-borderline dark:border-darkborder">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                        <h2 class="font-sans font-extrabold text-2xl tracking-tight text-ink dark:text-darkink">
+                            Team Building ed Eventi
+                        </h2>
+                        <span class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                            Team Working & Community • ~2.000 Persone
+                        </span>
+                    </div>
+                    <div class="font-serif text-[16.5px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-4">
+                        <p>
+                            Sfruttando eccellenti doti comunicative e relazionali, ho organizzato eventi e iniziative mirate a sviluppare il <strong>team working</strong> all'interno di una realtà lavorativa strutturata di circa <strong>2.000 persone</strong>.
+                        </p>
+                        <p>
+                            Dal <strong>2023 a giugno 2026</strong> ho ricoperto il ruolo di <strong>front man del gruppo</strong>, guidando in prima persona l'aggregazione e favorendo la creazione di nuove sinergie infra-gruppo e tra unità e uffici diversi, arrivando a organizzare eventi anche in collaborazione con i principali <strong>Ministeri presenti a Roma</strong>.
+                        </p>
+                        <p>
+                            Oggi svolgo il ruolo di <strong>Counselor dei successori</strong> nella gestione del gruppo: ho scelto di cedere il ruolo operativo di front man per dedicare spazio ad altri progetti e alla vita privata, dopo aver individuato e formato nuovi talenti capaci di portare avanti con continuità questa opera di coesione.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 2. SEZIONE ESPERIENZA & FORMAZIONE -->
+            <section id="esperienza" class="scroll-mt-16">
+                <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink mb-8">
+                    Esperienza & Formazione
+                </h2>
+
+                <!-- Sottosezione: Master Sapienza -->
+                <div class="mb-12">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+                        <h3 class="font-sans font-extrabold text-xl text-ink dark:text-darkink">
+                            Master — Sapienza Università di Roma
+                        </h3>
+                        <span class="font-sans text-xs font-medium text-muted dark:text-darkmuted uppercase tracking-wider">
+                            [2026 / 2027]
+                        </span>
+                    </div>
+                    <p class="font-sans text-sm font-medium text-muted dark:text-darkmuted mb-4">
+                        Master in Data Science per la PA
+                    </p>
+                    <div class="font-serif text-[16.5px] leading-[1.75] text-ink/90 dark:text-darkink/90 space-y-4">
+                        <p>
+                            Percorso di alta formazione focalizzato sull'analisi quantitativa, sull'ingegneria dei dati e sui modelli avanzati di apprendimento automatico, con un approfondimento verticale sulle metodologie di <strong>Explainable AI (XAI)</strong> per rendere trasparenti e interpretabili le decisioni degli algoritmi.
+                        </p>
+                        <ul class="font-sans text-sm text-ink/85 dark:text-darkink/85 space-y-2 pt-1 pl-4 border-l-2 border-ink dark:border-darkink">
+                            <li><strong>Principali argomenti approfonditi:</strong> Explainable AI (SHAP, LIME, interpretabilità dei modelli), Machine Learning, Data Mining, Scripting avanzato e architetture per la Data Analytics. <span class="text-xs text-muted dark:text-darkmuted">[Aggiungi qui gli altri moduli specifici del Master]</span></li>
+                            <li><strong>Sicurezza & Emergenza:</strong> Formazione certificata per squadra antincendio, gestione delle emergenze e primo soccorso aziendale.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sottosezione: Posizione Lavorativa & Precedenti Esperienze -->
+                <div class="space-y-8">
+                    <h3 class="font-sans font-extrabold text-xl text-ink dark:text-darkink border-b border-borderline dark:border-darkborder pb-2">
+                        Percorso Professionale
+                    </h3>
+
+                    <!-- Posizione Attuale -->
+                    <div class="relative pl-5 border-l-2 border-ink dark:border-darkink">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+                            <h4 class="font-sans font-bold text-base text-ink dark:text-darkink">
+                                Data Scientist
+                            </h4>
+                            <span class="font-sans text-xs font-semibold text-ink dark:text-darkink">
+                                Presente
+                            </span>
+                        </div>
+                        <p class="font-sans text-xs text-muted dark:text-darkmuted mb-3">
+                            [Nome Azienda / Ente] — [Città]
+                        </p>
+                        <div class="font-serif text-[16px] leading-[1.75] text-ink/90 dark:text-darkink/90 space-y-3">
+                            <p>
+                                Mi occupo dell'<strong>ingegnerizzazione di flussi di lavoro complessi e ripetitivi</strong> e della <strong>re-ingegnerizzazione di flussi ormai obsoleti</strong>, trasformandoli in architetture moderne, scalabili e affidabili.
+                            </p>
+                            <p>
+                                Sviluppo soluzioni basate su <strong>scripting Python</strong> (e <strong>R</strong> all'evenienza) e automazione di workflow, progettando pipeline end-to-end — eseguibili sia manualmente sia in modalità schedulata — che integrano <strong>notebook Python, flussi SPSS e DataStage</strong>, dall'input all'output in maniera completamente automatica e integrata con i sistemi aziendali.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Precedente Esperienza 1 -->
+                    <div class="relative pl-5 border-l border-borderline dark:border-darkborder">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+                            <h4 class="font-sans font-bold text-base text-ink dark:text-darkink">
+                                Risk Analyst
+                            </h4>
+                            <span class="font-sans text-xs text-muted dark:text-darkmuted">
+                                [Anno Inizio – Anno Fine]
+                            </span>
+                        </div>
+                        <p class="font-sans text-xs text-muted dark:text-darkmuted mb-3">
+                            [Nome Azienda Precedente]
+                        </p>
+                        <p class="font-serif text-[16px] leading-[1.7] text-ink/90 dark:text-darkink/90">
+                            [Breve descrizione delle responsabilità principali, tecnologie di scripting utilizzate, analisi dati e risultati raggiunti.]
+                        </p>
+                    </div>
+
+                    <!-- Precedente Esperienza 2 -->
+                    <div class="relative pl-5 border-l border-borderline dark:border-darkborder">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+                            <h4 class="font-sans font-bold text-base text-ink dark:text-darkink">
+                                [Precedente Posizione Lavorativa 2]
+                            </h4>
+                            <span class="font-sans text-xs text-muted dark:text-darkmuted">
+                                [Anno Inizio – Anno Fine]
+                            </span>
+                        </div>
+                        <p class="font-sans text-xs text-muted dark:text-darkmuted mb-3">
+                            [Nome Azienda Precedente]
+                        </p>
+                        <p class="font-serif text-[16px] leading-[1.7] text-ink/90 dark:text-darkink/90">
+                            [Breve descrizione dell'esperienza maturata e delle competenze tecniche consolidate.]
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 3. SEZIONE PROGETTI & LAVORI DI TESI -->
+            <section id="progetti" class="scroll-mt-16">
+                <div class="flex items-baseline justify-between mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Progetti & Lavori di Tesi
+                    </h2>
+                    <!-- LINK PROFILO GITHUB GENERALE -->
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-sans text-xs font-semibold underline underline-offset-4 text-ink dark:text-darkink hover:opacity-70 transition">
+                        Vedi tutto su GitHub →
+                    </a>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Progetto Principale: Master Sapienza Explainable AI -->
+                    <article class="p-6 sm:p-7 rounded-lg border border-borderline dark:border-darkborder bg-offwhite/60 dark:bg-darkoffwhite hover:border-ink/40 dark:hover:border-darkink/40 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-ink text-white dark:bg-darkink dark:text-darkpaper">
+                                Progetto Master Sapienza
+                            </span>
+                            <!-- LINK REPOSITORY GITHUB DEL PROGETTO MASTER XAI -->
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-sans text-xs font-semibold underline underline-offset-4 text-ink dark:text-darkink hover:opacity-70">
+                                Repository GitHub ↗
+                            </a>
+                        </div>
+                        <h3 class="font-sans font-extrabold text-xl text-ink dark:text-darkink mb-3">
+                            Metodologie di Explainable AI (XAI) applicate all'analisi predittiva
+                        </h3>
+                        <p class="font-serif text-[16px] leading-[1.75] text-ink/90 dark:text-darkink/90 mb-4">
+                            Sviluppo di un framework analitico basato su tecniche di <strong>Explainable Artificial Intelligence</strong> per interpretare le predizioni di modelli complessi ("black-box"). Il progetto approfondisce l'importanza delle variabili, la trasparenza algoritmica e l'affidabilità dei risultati in contesti decisionali critici.
+                        </p>
+                        <div class="flex flex-wrap gap-2 font-sans text-xs text-muted dark:text-darkmuted">
+                            <span class="bg-white dark:bg-darkpaper border border-borderline dark:border-darkborder px-2.5 py-1 rounded">Python</span>
+                            <span class="bg-white dark:bg-darkpaper border border-borderline dark:border-darkborder px-2.5 py-1 rounded">Explainable AI (SHAP / LIME)</span>
+                            <span class="bg-white dark:bg-darkpaper border border-borderline dark:border-darkborder px-2.5 py-1 rounded">Advanced Analytics</span>
+                        </div>
+                    </article>
+
+                    <!-- ===============================================================
+                         LAVORI DI TESI (3 SLOT)
+                         Inserisci qui i titoli, gli anni e le descrizioni delle tue 3 tesi
+                         =============================================================== -->
+                    <div class="pt-4">
+                        <h3 class="font-sans font-extrabold text-xl text-ink dark:text-darkink border-b border-borderline dark:border-darkborder pb-2 mb-5">
+                            Lavori di Tesi
+                        </h3>
+                        <ol class="space-y-4">
+                            <!-- Tesi 1 -->
+                            <li class="p-5 rounded-lg border border-borderline dark:border-darkborder bg-white dark:bg-darkoffwhite hover:border-ink/40 dark:hover:border-darkink/40 transition flex items-start gap-4">
+                                <span class="font-sans font-black text-sm text-ink dark:text-darkink bg-offwhite dark:bg-darkpaper border border-borderline dark:border-darkborder w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    01
+                                </span>
+                                <div class="flex-1">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                        <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                                            Tesi di Master — Sapienza Università di Roma
+                                        </span>
+                                        <span class="font-sans text-xs text-muted dark:text-darkmuted">[Anno]</span>
+                                    </div>
+                                    <h4 class="font-sans font-bold text-base text-ink dark:text-darkink mb-1">
+                                        [Titolo Tesi 1 — Metodologie di Explainable AI]
+                                    </h4>
+                                    <p class="font-serif text-sm text-muted dark:text-darkmuted">
+                                        [Breve descrizione o relatore della tesi]
+                                    </p>
+                                </div>
+                            </li>
+
+                            <!-- Tesi 2 -->
+                            <li class="p-5 rounded-lg border border-borderline dark:border-darkborder bg-white dark:bg-darkoffwhite hover:border-ink/40 dark:hover:border-darkink/40 transition flex items-start gap-4">
+                                <span class="font-sans font-black text-sm text-ink dark:text-darkink bg-offwhite dark:bg-darkpaper border border-borderline dark:border-darkborder w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    02
+                                </span>
+                                <div class="flex-1">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                        <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                                            Tesi di Laurea Magistrale
+                                        </span>
+                                        <span class="font-sans text-xs text-muted dark:text-darkmuted">[Anno]</span>
+                                    </div>
+                                    <h4 class="font-sans font-bold text-base text-ink dark:text-darkink mb-1">
+                                        [Titolo Tesi 2]
+                                    </h4>
+                                    <p class="font-serif text-sm text-muted dark:text-darkmuted">
+                                        [Breve descrizione o relatore della tesi]
+                                    </p>
+                                </div>
+                            </li>
+
+                            <!-- Tesi 3 -->
+                            <li class="p-5 rounded-lg border border-borderline dark:border-darkborder bg-white dark:bg-darkoffwhite hover:border-ink/40 dark:hover:border-darkink/40 transition flex items-start gap-4">
+                                <span class="font-sans font-black text-sm text-ink dark:text-darkink bg-offwhite dark:bg-darkpaper border border-borderline dark:border-darkborder w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    03
+                                </span>
+                                <div class="flex-1">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                        <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                                            Tesi di Laurea Triennale
+                                        </span>
+                                        <span class="font-sans text-xs text-muted dark:text-darkmuted">[Anno]</span>
+                                    </div>
+                                    <h4 class="font-sans font-bold text-base text-ink dark:text-darkink mb-1">
+                                        [Titolo Tesi 3]
+                                    </h4>
+                                    <p class="font-serif text-sm text-muted dark:text-darkmuted">
+                                        [Breve descrizione o relatore della tesi]
+                                    </p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 4. SEZIONE CALISTHENICS (TESTO E STRUTTURA INALTERATI) -->
+            <section id="calisthenics" class="scroll-mt-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Calisthenics
+                    </h2>
+                    <span class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                        Dal 2017 • Disciplina Quotidiana
+                    </span>
+                </div>
+
+                <div class="font-serif text-[17px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-5">
+                    <p>
+                        Dal <strong>2017</strong> pratico il calisthenics con allenamenti <strong>giornalieri</strong> — lavorativi, festivi, nessuno escluso. La disciplina ferrea è ciò che mi contraddistingue: non esiste giornata in cui il lavoro venga rimandato.
+                    </p>
+                    <p>
+                        Applico e insegno un metodo rigoroso fondato su tre pilastri inamovibili: <strong>disciplina, metodo e sacrificio</strong>. Non esistono scorciatoie. È un percorso che chi decide di intraprendere sa che non si fermerà mai.
+                    </p>
+
+                    <!-- Citazione Evangelica in stile editoriale -->
+                    <blockquote class="my-8 pl-6 border-l-[3px] border-ink dark:border-darkink py-1">
+                        <p class="font-serif italic text-[18px] leading-[1.7] text-ink dark:text-darkink mb-2">
+                            «Entrate per la porta stretta, perché larga è la porta e spaziosa la via che conduce alla perdizione, e molti sono quelli che entrano per essa.»
+                        </p>
+                        <footer class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                            — Vangelo secondo Matteo (7, 13)
+                        </footer>
+                    </blockquote>
+
+                    <p>
+                        Il mondo odierno, fatto di trucchetti e scorciatoie per ottenere risultati fisici, economici e relazionali immediati, rappresenta esattamente quella <em>porta larga</em>. Chi si interfaccia con me sa che scorciatoie e compromessi al ribasso non sono contemplati.
+                    </p>
+                    <p>
+                        Studio e approfondisco questa disciplina seguendo la scuola, l'approccio tecnico e gli insegnamenti del campione statunitense di calisthenics <strong>Chris Heria</strong>.
+                    </p>
+                </div>
+
+                <!-- ===============================================================
+                     GRIGLIA 4 PLAYER YOUTUBE SHORTS EMBEDDED (SEZIONE CALISTHENICS)
+                     Ogni iframe riproduce direttamente lo Short dentro la pagina.
+                     Per cambiare video in futuro, modifica l'ID dopo /embed/
+                     =============================================================== -->
+                <div class="mt-10 pt-8 border-t border-borderline dark:border-darkborder">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-sans font-bold text-sm uppercase tracking-wider text-ink dark:text-darkink">
+                            Allenamenti & YouTube Shorts
+                        </h3>
+                        <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="font-sans text-xs font-medium underline underline-offset-4 text-muted dark:text-darkmuted hover:text-ink dark:hover:text-darkink">
+                            Canale YouTube Shorts ↗
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <!-- PLAYER SHORT CALISTHENICS #1 (7qn6F1UPjmg) -->
+                        <div class="w-full">
+                            <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-black border border-borderline dark:border-darkborder mb-2">
+                                <iframe
+                                    src="https://www.youtube.com/embed/7qn6F1UPjmg"
+                                    title="Calisthenics Short 1 - Michele Campofredano"
+                                    class="w-full h-full border-0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="font-sans font-semibold text-xs text-ink dark:text-darkink">
+                                Calisthenics #1
+                            </p>
+                        </div>
+
+                        <!-- PLAYER SHORT CALISTHENICS #2 (1UcWNvsjeok) -->
+                        <div class="w-full">
+                            <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-black border border-borderline dark:border-darkborder mb-2">
+                                <iframe
+                                    src="https://www.youtube.com/embed/1UcWNvsjeok"
+                                    title="Calisthenics Short 2 - Michele Campofredano"
+                                    class="w-full h-full border-0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="font-sans font-semibold text-xs text-ink dark:text-darkink">
+                                Calisthenics #2
+                            </p>
+                        </div>
+
+                        <!-- PLAYER SHORT CALISTHENICS #3 (bLSwQTLfayk) -->
+                        <div class="w-full">
+                            <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-black border border-borderline dark:border-darkborder mb-2">
+                                <iframe
+                                    src="https://www.youtube.com/embed/bLSwQTLfayk"
+                                    title="Calisthenics Short 3 - Michele Campofredano"
+                                    class="w-full h-full border-0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="font-sans font-semibold text-xs text-ink dark:text-darkink">
+                                Calisthenics #3
+                            </p>
+                        </div>
+
+                        <!-- PLAYER SHORT CALISTHENICS #4 (o2ESRTiiKhA) -->
+                        <div class="w-full">
+                            <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-black border border-borderline dark:border-darkborder mb-2">
+                                <iframe
+                                    src="https://www.youtube.com/embed/o2ESRTiiKhA"
+                                    title="Calisthenics Short 4 - Michele Campofredano"
+                                    class="w-full h-full border-0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="font-sans font-semibold text-xs text-ink dark:text-darkink">
+                                Calisthenics #4
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 5. SEZIONE BALLO & PASSIONE (Salsa, Bachata e Teatro Quirino) -->
+            <section id="ballo" class="scroll-mt-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Salsa & Bachata
+                    </h2>
+                    <span class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                        Dal 2023 • Teatro Quirino
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-8 items-start">
+                    <!-- Testo Editoriale -->
+                    <div class="font-serif text-[17px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-5 flex-1">
+                        <p>
+                            Nel tempo libero, dal <strong>2023</strong> frequento con costanza corsi di <strong>Salsa e Bachata</strong>. Anche nel ballo ritrovo il valore della tecnica, della coordinazione e del rispetto per i tempi e per il partner.
+                        </p>
+                        <p>
+                            Uno dei momenti più significativi di questo percorso è stato salire sul palco ed esibirci al prestigioso <strong>Teatro Quirino</strong> di Roma: un'esperienza che unisce preparazione, presenza scenica ed emozione dal vivo.
+                        </p>
+                        <div class="pt-2">
+                            <!-- LINK SHORT ESIBIZIONE TEATRO QUIRINO (Apri su YouTube) -->
+                            <a 
+                                href="https://www.youtube.com/shorts/Z2cqL9M2jr0" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                class="inline-flex items-center gap-2 font-sans text-sm font-bold text-ink dark:text-darkink underline underline-offset-4 hover:opacity-70 transition"
+                            >
+                                ▶ Apri lo Short su YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- PLAYER YOUTUBE SHORT EMBEDDED ESIBIZIONE TEATRO QUIRINO (Z2cqL9M2jr0) -->
+                    <div class="w-48 sm:w-48 shrink-0 mx-auto sm:mx-0">
+                        <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-black border border-borderline dark:border-darkborder mb-2">
+                            <iframe
+                                src="https://www.youtube.com/embed/Z2cqL9M2jr0"
+                                title="Esibizione Salsa e Bachata al Teatro Quirino - Michele Campofredano"
+                                class="w-full h-full border-0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="font-sans font-semibold text-xs text-ink dark:text-darkink">
+                            Esibizione al Teatro Quirino
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 5. SEZIONE BALLO & PASSIONE (Salsa, Bachata e Teatro Quirino) -->
+            <section id="ballo" class="scroll-mt-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Salsa & Bachata
+                    </h2>
+                    <span class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                        Dal 2023 • Teatro Quirino
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-8 items-start">
+                    <!-- Testo Editoriale -->
+                    <div class="font-serif text-[17px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-5 flex-1">
+                        <p>
+                            Nel tempo libero, dal <strong>2023</strong> frequento con costanza corsi di <strong>Salsa e Bachata</strong>. Anche nel ballo ritrovo il valore della tecnica, della coordinazione e del rispetto per i tempi e per il partner.
+                        </p>
+                        <p>
+                            Uno dei momenti più significativi di questo percorso è stato salire sul palco ed esibirci al prestigioso <strong>Teatro Quirino</strong> di Roma: un'esperienza che unisce preparazione, presenza scenica ed emozione dal vivo.
+                        </p>
+                        <div class="pt-2">
+                            <!-- LINK SHORT ESIBIZIONE TEATRO QUIRINO (Testo) -->
+                            <a 
+                                href="https://www.youtube.com/shorts/Z2cqL9M2jr0" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                class="inline-flex items-center gap-2 font-sans text-sm font-bold text-ink dark:text-darkink underline underline-offset-4 hover:opacity-70 transition"
+                            >
+                                ▶ Guarda lo Short dell'esibizione al Teatro Quirino ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- LINK SHORT ESIBIZIONE TEATRO QUIRINO (Card Verticale) -->
+                    <div class="w-44 sm:w-44 shrink-0 mx-auto sm:mx-0">
+                        <a href="https://www.youtube.com/shorts/Z2cqL9M2jr0" target="_blank" rel="noopener noreferrer" class="group text-left block w-full focus:outline-none">
+                            <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                                <img 
+                                    src="https://placehold.co/360x640/1a1a1a/ffffff?text=Teatro+Quirino%0AShort+Video" 
+                                    alt="Esibizione Salsa e Bachata al Teatro Quirino" 
+                                    class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                                >
+                                <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                    <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                        ▶
+                                    </span>
+                                </div>
+                                <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                    Quirino
+                                </span>
+                            </div>
+                            <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline">
+                                Esibizione al Teatro Quirino
+                            </p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- 6. SEZIONE IMPEGNI SOCIALI -->
+            <section id="impegni-sociali" class="scroll-mt-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Impegni Sociali
+                    </h2>
+                    <span class="font-sans text-xs font-semibold uppercase tracking-wider text-muted dark:text-darkmuted">
+                        Ambiente • Solidarietà • Cultura
+                    </span>
+                </div>
+
+                <div class="font-serif text-[17px] leading-[1.8] text-ink/90 dark:text-darkink/90 space-y-5">
+                    <p>
+                        Credo nella responsabilità individuale verso la comunità e il pianeta. Mi dedico concretamente alla tutela dell'<strong>ambiente</strong> promuovendo il <strong>riciclo</strong>, il riutilizzo, la vendita e il <strong>mercato dell'usato</strong> per ridurre gli sprechi e dare nuova vita agli oggetti.
+                    </p>
+                    <p>
+                        Sostengo attivamente il territorio attraverso <strong>donazioni a Caritas e Croce Rossa</strong>, affiancando a questo impegno la <strong>raccolta di libri e la loro donazione ad enti che promuovono la conoscenza</strong> e l'accesso alla cultura.
+                    </p>
+                    <blockquote class="my-6 pl-5 border-l-2 border-ink dark:border-darkink">
+                        <p class="font-serif italic text-[17.5px] leading-[1.7] text-ink dark:text-darkink">
+                            «Ogni piccolo gesto diventa un grande gesto ed è rispetto per l'ambiente e per il futuro delle prossime generazioni.»
+                        </p>
+                    </blockquote>
+                </div>
+            </section>
+
+            <hr class="border-borderline dark:border-darkborder">
+
+            <!-- =====================================================================
+                 7. SEZIONE LATEST CONTENT (AGGIORNAMENTO AUTOMATICO DA YOUTUBE)
+                 Una volta inserito il tuo CHANNEL_ID nello <script> in fondo alla pagina,
+                 questa griglia si popolerà automaticamente con gli ultimi 4 Shorts caricati.
+                 ===================================================================== -->
+            <section id="latest-content" class="scroll-mt-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl tracking-tight text-ink dark:text-darkink">
+                        Latest Content
+                    </h2>
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="font-sans text-xs font-semibold underline underline-offset-4 text-ink dark:text-darkink hover:opacity-70 transition">
+                        Tutti gli Shorts su YouTube ↗
+                    </a>
+                </div>
+
+                <p class="font-serif text-[16.5px] leading-[1.75] text-ink/90 dark:text-darkink/90 mb-8">
+                    Gli ultimi contenuti verticali pubblicati sul mio canale YouTube: allenamenti quotidiani di calisthenics, riflessioni sulla disciplina e momenti dal palco.
+                </p>
+
+                <!-- Contenitore dinamico popolato automaticamente dallo script RSS in basso -->
+                <div id="latest-shorts-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    <!-- Card di fallback/anteprima visibili prima dell'inserimento del CHANNEL_ID -->
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="group text-left block focus:outline-none">
+                        <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                            <img 
+                                src="https://placehold.co/360x640/1a1a1a/ffffff?text=Latest+Short+1%0A[Auto-Feed]" 
+                                alt="Ultimo YouTube Short 1" 
+                                class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                            >
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                    ▶
+                                </span>
+                            </div>
+                            <span class="absolute top-2 left-2 font-sans text-[9px] font-bold uppercase tracking-wider bg-white text-ink px-1.5 py-0.5 rounded">
+                                Nuovo
+                            </span>
+                            <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                Shorts
+                            </span>
+                        </div>
+                        <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline line-clamp-2">
+                            Guarda gli ultimi Shorts su YouTube →
+                        </p>
+                    </a>
+
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="group text-left block focus:outline-none">
+                        <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                            <img 
+                                src="https://placehold.co/360x640/262626/ffffff?text=Latest+Short+2%0A[Auto-Feed]" 
+                                alt="Ultimo YouTube Short 2" 
+                                class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                            >
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                    ▶
+                                </span>
+                            </div>
+                            <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                Shorts
+                            </span>
+                        </div>
+                        <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline line-clamp-2">
+                            Canale @michelecampofredano
+                        </p>
+                    </a>
+
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="group text-left block focus:outline-none">
+                        <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                            <img 
+                                src="https://placehold.co/360x640/1a1a1a/ffffff?text=Latest+Short+3%0A[Auto-Feed]" 
+                                alt="Ultimo YouTube Short 3" 
+                                class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                            >
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                    ▶
+                                </span>
+                            </div>
+                            <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                Shorts
+                            </span>
+                        </div>
+                        <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline line-clamp-2">
+                            Canale @michelecampofredano
+                        </p>
+                    </a>
+
+                    <a href="https://www.youtube.com/@michelecampofredano/shorts" target="_blank" rel="noopener noreferrer" class="group text-left block focus:outline-none">
+                        <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                            <img 
+                                src="https://placehold.co/360x640/262626/ffffff?text=Latest+Short+4%0A[Auto-Feed]" 
+                                alt="Ultimo YouTube Short 4" 
+                                class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                            >
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                    ▶
+                                </span>
+                            </div>
+                            <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                Shorts
+                            </span>
+                        </div>
+                        <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline line-clamp-2">
+                            Canale @michelecampofredano
+                        </p>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- =========================================================================
+         SCRIPT:
+         1. Switch Light Mode / Dark Mode (salvato in localStorage)
+         2. Evidenziazione automatica voce attiva in sidebar durante lo scroll
+         3. Caricamento automatico ultimi YouTube Shorts in "Latest Content"
+         ========================================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // --- 1. GESTIONE LIGHT / DARK MODE ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeLabel = document.getElementById('theme-label');
+
+            function updateThemeLabel() {
+                const isDark = document.documentElement.classList.contains('dark');
+                if (themeLabel) {
+                    themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+                }
+            }
+            updateThemeLabel();
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    updateThemeLabel();
+                });
+            }
+
+            // --- 2. EVIDENZIAZIONE VOCE ATTIVA IN SIDEBAR ALLO SCROLL ---
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -65% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('data-nav') === id) {
+                                link.classList.remove('text-muted', 'dark:text-darkmuted', 'font-bold');
+                                link.classList.add('text-ink', 'dark:text-darkink', 'font-extrabold');
+                            } else {
+                                link.classList.remove('text-ink', 'dark:text-darkink', 'font-extrabold');
+                                link.classList.add('text-muted', 'dark:text-darkmuted', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+
+            // --- 3. CARICAMENTO AUTOMATICO ULTIMI YOUTUBE SHORTS (LATEST CONTENT) ---
+            // ISTRUZIONI:
+            // Sostituisci "INSERISCI_QUI_IL_TUO_CHANNEL_ID" con il tuo Channel ID YouTube
+            // (stringa di 24 caratteri che inizia con "UC...", reperibile dal sorgente di youtube.com/@michelecampofredano)
+            const CHANNEL_ID = "UCfrdDA4FPkQBvPG68-924BQ";
+            const MAX_ITEMS = 4;
+
+            const grid = document.getElementById("latest-shorts-grid");
+            if (!grid || CHANNEL_ID === "UCfrdDA4FPkQBvPG68-924BQ") return;
+
+            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+                    const latestItems = data.items.slice(0, MAX_ITEMS);
+
+                    grid.innerHTML = latestItems.map((item, index) => {
+                        const videoId = item.guid ? item.guid.split(":").pop() : "";
+                        const shortUrl = videoId
+                            ? `https://www.youtube.com/shorts/${videoId}`
+                            : "https://www.youtube.com/@michelecampofredano/shorts";
+
+                        const thumbUrl = videoId
+                            ? `https://i.ytimg.com/vi/${videoId}/oar2.jpg`
+                            : item.thumbnail;
+
+                        const safeTitle = (item.title || "YouTube Short").replace(/"/g, '&quot;');
+                        const badgeNuovo = index === 0
+                            ? `<span class="absolute top-2 left-2 font-sans text-[9px] font-bold uppercase tracking-wider bg-white text-ink px-1.5 py-0.5 rounded">Nuovo</span>`
+                            : "";
+
+                        return `
+                            <a href="${shortUrl}" target="_blank" rel="noopener noreferrer" class="group text-left block focus:outline-none">
+                                <div class="relative aspect-[9/16] w-full rounded-md overflow-hidden bg-ink border border-borderline dark:border-darkborder mb-2">
+                                    <img 
+                                        src="${thumbUrl}" 
+                                        onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';"
+                                        alt="${safeTitle}" 
+                                        class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                                        loading="lazy"
+                                    >
+                                    <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                                        <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                            ▶
+                                        </span>
+                                    </div>
+                                    ${badgeNuovo}
+                                    <span class="absolute bottom-2 left-2 font-sans text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white px-1.5 py-0.5 rounded">
+                                        Shorts
+                                    </span>
+                                </div>
+                                <p class="font-sans font-semibold text-xs text-ink dark:text-darkink group-hover:underline line-clamp-2">
+                                    ${item.title}
+                                </p>
+                            </a>
+                        `;
+                    }).join("");
+                }
+            } catch (error) {
+                console.error("Impossibile caricare gli ultimi YouTube Shorts:", error);
+            }
+        });
+    </script>
+</body>
+</html>
