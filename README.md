@@ -27,4 +27,4 @@ Il progetto è completamente self-contained e non richiede dipendenze server.
 
 ## 🌐 Portfolio Personale e Mission
 
-Visita il sito online: **[michelecampofredano.it](https://pymai73.github.io/michele.campofredano/)**
+Visita il sito online: **[michelecampofredano.it](https://michelecampofredano.github.io/michele.campofredano/)**
